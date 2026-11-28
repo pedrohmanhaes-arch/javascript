@@ -7,7 +7,8 @@ console.log(num2)
 console.log(num3)
 console.log(Math.max(1,2,3,4,55,255,633,288))
 console.log(Math.min(1,2,3,4,55,255,633,288))
-
+console.log(Number.isInteger(num1))
+console.log(Number.isNaN(num1))
 const aleatorio = Math.random() // numero aleatorio entre 0 e 1
 const aleatorio2 = Math.round(Math.random() * (10 - 5) + 5) // numero aleatorio entre 5 e 10
 
