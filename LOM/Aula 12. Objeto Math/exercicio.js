@@ -4,6 +4,7 @@ const texto = document.getElementById('texto')
 
  numeroTitulo.innerHTML = numero
 
+ texto.innerHTML = ""
  texto.innerHTML += `<p>A raíz quadrada do seu número é: <strong>${numero ** 0.5}</strong></p>`
  texto.innerHTML += `<p>${numero} é inteiro:  <strong>${Number.isInteger(numero)}</strong></p>`
  texto.innerHTML += `<p>É Nan:  <strong>${Number.isNaN(numero)}</strong></p>`
