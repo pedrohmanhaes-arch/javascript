@@ -1,81 +1,94 @@
-// Capturar evento de submit do formulário
+
+// ==========================================
+// 1. EVENTOS
+// ==========================================
 
 const form = document.querySelector('#form');
 
-form.addEventListener('submit', function(e){
+form.addEventListener('submit', function(e) {
     e.preventDefault();
-    const inputPeso = e.target.querySelector('#peso')
-    const inputAltura = e.target.querySelector('#altura')
+
+    const inputPeso = e.target.querySelector('#peso');
+    const inputAltura = e.target.querySelector('#altura');
 
     const peso = Number(inputPeso.value);
     const altura = Number(inputAltura.value);
 
-    if(!peso){
+    if (!peso || peso <= 0) {
         setResultado('Peso inválido', false);
         return;
     }
-    if(!Number.isFinite(peso) || peso <= 0){
-    setResultado('Peso inválido', false);
-    return;
-}
 
-    if(!altura){
+    if (!altura || altura <= 0) {
         setResultado('Altura inválida', false);
         return;
     }
 
-    if(!Number.isFinite(altura) || altura <= 0){
-    setResultado('Altura inválida', false);
-    return;
-}
-
+    // ==========================================
+    // 2. LÓGICA DO CÁLCULO
+    // ==========================================
 
     const imc = getIMC(peso, altura);
     const parametroIMC = getParametrosImc(imc);
-    
-    const msg = `Seu IMC é ${imc} (${parametroIMC}).`;
+
+    const msg = `Seu IMC é ${imc.toFixed(2)} (${parametroIMC}).`;
+
+    // ==========================================
+    // 3. EXIBIÇÃO DO RESULTADO
+    // ==========================================
 
     setResultado(msg, true);
 });
 
-function getParametrosImc(imc){
-    const parametro = ['Abaixo do Peso', 'Peso normal', 'Sobrepeso', 'Obesidade grau 1', 'Obesidade grau 2', 'Obesidade grau 3']
 
-    if(imc >= 39.9) return parametro[5];
-    if(imc >= 34.9) return parametro[4];
-    if(imc >= 29.9) return parametro[3];
-    if(imc >= 24.9) return parametro[2];
-    if(imc >= 18.5) return parametro[1];
-    if(imc < 18.5)  return parametro[0];
+// ==========================================
+// 4. FUNÇÕES DE CÁLCULO
+// ==========================================
+
+function getIMC(peso, altura) {
+    return peso / (altura ** 2);
+}
+
+function getParametrosImc(imc) {
+    const parametro = [
+        'Abaixo do Peso',
+        'Peso normal',
+        'Sobrepeso',
+        'Obesidade grau 1',
+        'Obesidade grau 2',
+        'Obesidade grau 3'
+    ];
+
+    if (imc >= 40) return parametro[5];
+    if (imc >= 35) return parametro[4];
+    if (imc >= 30) return parametro[3];
+    if (imc >= 25) return parametro[2];
+    if (imc >= 18.5) return parametro[1];
+
+    return parametro[0];
 }
 
 
-function getIMC(peso, altura){
-    const imc = peso / (altura ** 2);
-    return imc.toFixed(2);
+// ==========================================
+// 5. FUNÇÕES DE MANIPULAÇÃO DO DOM
+// ==========================================
+
+function criaP() {
+    return document.createElement('p');
 }
 
-function criaP(){
-    const p = document.createElement('p');
-    return p;
-}
-
-function setResultado(msg, isValid){
+function setResultado(msg, isValid) {
     const resultado = document.querySelector('#resultado');
-    resultado.innerHTML = '';
 
-   
+    resultado.innerHTML = '';
 
     const p = criaP();
 
-     if (isValid){
-        p.classList.add(('paragrafo-resultado'));
-     }
-     else{
-        p.classList.add(('bad'));
-     }
+    p.classList.add(
+        isValid ? 'paragrafo-resultado' : 'bad'
+    );
 
-    p.innerHTML = msg;
+    p.textContent = msg;
+
     resultado.appendChild(p);
-  
 }
