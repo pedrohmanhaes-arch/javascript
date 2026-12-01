@@ -59,6 +59,8 @@ switch(diaSemana){
 // Switch dentro de uma função
 // ===========================================================
 
+
+
 function getDiaSemanaTexto(diaSemana){
     let diaSemanaTexto;
 
