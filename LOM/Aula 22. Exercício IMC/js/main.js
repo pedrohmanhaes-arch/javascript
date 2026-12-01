@@ -14,11 +14,21 @@ form.addEventListener('submit', function(e){
         setResultado('Peso inválido', false);
         return;
     }
+    if(!Number.isFinite(peso) || peso <= 0){
+    setResultado('Peso inválido', false);
+    return;
+}
 
     if(!altura){
-        setResultado('Altura inválido', false);
+        setResultado('Altura inválida', false);
         return;
     }
+
+    if(!Number.isFinite(altura) || altura <= 0){
+    setResultado('Altura inválida', false);
+    return;
+}
+
 
     const imc = getIMC(peso, altura);
     const parametroIMC = getParametrosImc(imc);
