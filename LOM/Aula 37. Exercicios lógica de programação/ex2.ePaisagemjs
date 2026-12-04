@@ -1,0 +1,22 @@
+// Escreva uma função chamada ePaisagem que recebe dois argumentos, largura e altura de uma imagem(number). E que retorne true se a imagem estiver no modo paisagem.
+
+function ePaisagem(largura, altura){
+    
+    return largura > altura ? true : false
+}
+
+console.log(ePaisagem(1080, 1920))
+
+//versão melhorada
+
+function ePaisagem2(largura, altura){
+    return largura > altura;
+}
+
+console.log(ePaisagem2(800, 600))
+
+//arrow function
+
+const paisagem = (largura, altura) => largura > altura;
+
+console.log(paisagem(800, 600))
