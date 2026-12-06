@@ -6,7 +6,7 @@ function criaHoraDosSegundos(segundos){
         timeZone: 'UTC' // ou GMT
     });
 }
-console.log(criaHoraDosSegundos(10))
+
 
 const relogio = document.querySelector('.relogio')
 const iniciar = document.querySelector('.iniciar')
