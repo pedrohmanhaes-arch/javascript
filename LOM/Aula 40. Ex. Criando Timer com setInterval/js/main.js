@@ -1,3 +1,4 @@
+function relogio(){
 function criaHoraDosSegundos(segundos){
     const data = new Date(segundos * 1000)
     return data.toLocaleTimeString('pt-BR', {
@@ -43,6 +44,12 @@ document.addEventListener('click', function(e){
         clearInterval(timer)
     }
 })
+
+}
+
+relogio();
+
+
 
 /* iniciar.addEventListener('click', function(event){
     relogio.classList.remove('pausado')
