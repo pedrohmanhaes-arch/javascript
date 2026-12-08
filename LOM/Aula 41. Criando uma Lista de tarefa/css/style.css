@@ -63,3 +63,14 @@ form button:hover{
 form button:active{
     background-color: rgb(18, 127, 160);
 }
+
+.tarefas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 10px;
+    background: #f4f4f4;
+    border-radius: 5px;
+}
